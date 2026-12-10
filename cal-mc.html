@@ -117,7 +117,7 @@
       { id:"demilos",       name:"Demilos 600 mg/2000 UI",     unit:"comprimido", isNew:true,                 take:{comida:1} },
       { id:"adiro",         name:"Adiro 100 mg",               unit:"comprimido",                             take:{comida:1} },
       { id:"atorvastatina", name:"Atorvastatina 40 mg",        unit:"comprimido",                             take:{cena:1} },
-      { id:"tamsulosina",   name:"Tamsulosina 0,4 mg",         unit:"cápsula",    isNew:true,                 take:{cena:1} },
+      { id:"tamsulosina",   name:"Tamsulosina 0,4 mg",         unit:"cápsula",    isNew:true, to:dayNum(new Date(2026,11,9)), take:{cena:1} }, // retirada desde el 10/12
       { id:"enoxaparina",   name:"Enoxaparina 40 mg",          unit:"inyección",  isNew:true, to:30,          take:{inyeccion:1}, note:"Bajo la piel. Alternar el sitio y evitar la línea media del abdomen." },
       { id:"aduben",        name:"Aduben Advance fibra",       unit:"envase",     isNew:true, to:LAST_DAY_3M, take:{mediamanana:1, merienda:1}, tag:"Batido (suplemento nutricional)" },
       { id:"metoject",      name:"Metoject pen 15 mg",         unit:"pluma",                     weekday:3,   take:{semanal:1}, tag:"Inyección semanal" },
@@ -136,7 +136,8 @@
 
     // Retirados en el alta: NO dar
     const RETIRED = [
-      { name:"Actonel (ácido risedrónico)" },
+      { name:"Actonel (ácido risedrónico)", note:"retirado en el alta" },
+      { name:"Tamsulosina 0,4 mg",          note:"retirada desde el 10/12" },
     ];
 
     const REMINDERS = [
@@ -549,8 +550,8 @@
           {view==="hoy" && (<>
           {/* Retirados */}
           <div style={{...card,padding:"12px 14px",background:"#FFF5F5",border:"3px solid #E74C3C"}}>
-            <div style={{fontSize:13,fontWeight:900,color:"#C0392B",letterSpacing:1}}>⛔ YA NO SE TOMA (retirado en el alta)</div>
-            {RETIRED.map(r=><div key={r.name} style={{fontSize:17,fontWeight:800,color:"#C0392B",marginTop:4}}>{r.name}</div>)}
+            <div style={{fontSize:13,fontWeight:900,color:"#C0392B",letterSpacing:1}}>⛔ YA NO SE TOMA</div>
+            {RETIRED.map(r=><div key={r.name} style={{fontSize:17,fontWeight:800,color:"#C0392B",marginTop:4}}>{r.name} <span style={{fontSize:12,fontWeight:700}}>({r.note})</span></div>)}
           </div>
 
           {/* Navegación por días */}
@@ -717,7 +718,7 @@
                 </div>
               ))}
               {PRN.map(p=><div key={p.id} style={{padding:"10px 0",borderBottom:"1px solid #EEE"}}><div style={{fontSize:15,fontWeight:800,color:"#222"}}>{p.name}</div><div style={{fontSize:13,fontWeight:700,color:"#555"}}>{p.dose}. {p.rule}</div></div>)}
-              {RETIRED.map(r=><div key={r.name} style={{padding:"10px 0",borderBottom:"1px solid #EEE"}}><div style={{fontSize:15,fontWeight:800,color:"#C0392B"}}>⛔ {r.name}</div><div style={{fontSize:13,fontWeight:700,color:"#555"}}>Retirado. No tomar.</div></div>)}
+              {RETIRED.map(r=><div key={r.name} style={{padding:"10px 0",borderBottom:"1px solid #EEE"}}><div style={{fontSize:15,fontWeight:800,color:"#C0392B"}}>⛔ {r.name}</div><div style={{fontSize:13,fontWeight:700,color:"#555"}}>No tomar ({r.note}).</div></div>)}
               {PERIODIC.map(p=><div key={p.id} style={{padding:"10px 0",borderBottom:"1px solid #EEE"}}><div style={{fontSize:15,fontWeight:800,color:"#222"}}>{p.name}</div><div style={{fontSize:13,fontWeight:700,color:"#555"}}>{p.dose}. {p.firstPending||""}</div></div>)}
             </div>
           )}
