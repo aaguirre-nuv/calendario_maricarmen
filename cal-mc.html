@@ -113,7 +113,7 @@
       { id:"paroxetina",    name:"Paroxetina 10 mg",           unit:"comprimido",                             take:{desayuno:0.5} },
       { id:"levogastrol",   name:"Levogastrol 25 mg",          unit:"comprimido",                             take:{desayuno:1} },
       { id:"tebofortan",    name:"Tebofortán 240 mg",          unit:"comprimido",                             take:{desayuno:1} },
-      { id:"zimbus",        name:"Zimbus Breezhaler",          unit:"inhalación",                             take:{desayuno:1}, tag:"Inhalador" },
+      { id:"zimbus",        name:"Zimbus Breezhaler",          unit:"cápsula",                                take:{desayuno:1}, tag:"Cápsula para el inhalador: se inhala, NO se traga" },
       { id:"demilos",       name:"Demilos 600 mg/2000 UI",     unit:"comprimido", isNew:true,                 take:{comida:1} },
       { id:"adiro",         name:"Adiro 100 mg",               unit:"comprimido",                             take:{comida:1} },
       { id:"atorvastatina", name:"Atorvastatina 40 mg",        unit:"comprimido",                             take:{cena:1} },
@@ -334,6 +334,7 @@
                         <div style={{flex:1,minWidth:0}}>
                           <div style={{fontSize:17,fontWeight:800,color:"#222"}}>{r.med.name}</div>
                           <div style={{fontSize:13,fontWeight:700,color:"#666"}}>En la semana: {fmtQty(r.total,r.med.unit)}</div>
+                          {r.med.tag && <div style={{fontSize:12,fontWeight:700,color:"#888"}}>{r.med.tag}</div>}
                         </div>
                         <button onClick={()=>toggle(r)} style={{...btn,background:c?"#27AE80":"#6C5CE7",flexShrink:0}}>{c?"✓ Puesta":"Puesta"}</button>
                       </div>
